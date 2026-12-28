@@ -31,7 +31,7 @@ function Fruits() {
   const deleteData=(num)=>{
     if(window.confirm('정말로 해당 상품 목록을 삭제하시겠습니까?')){
       axios
-      .delete(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/${num}`)
+      .delete(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/fruits/${num}`)
       //성공시
       .then(()=>{
         alert('데이터가 성공적으로 삭제되었습니다.');
