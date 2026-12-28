@@ -1,0 +1,216 @@
+import React, {useState, useEffect, useContext} from 'react';
+import axios from 'axios';
+import {useNavigate} from 'react-router';
+import {AlterContext} from '../AlterContext';
+
+function Goods(props) {
+  //json 데이터값, url주소값 변수
+  const [data, setData] = useState([]); //초기값 = 빈 배열, json데이터 파일 담을 변수
+
+  const{setGoodsCount} = useContext(AlterContext);
+
+  const navigate = useNavigate(); //url주소 가져오기 위한 변수
+
+  //현재 페이지 번호 초기값
+  const [currentPage, setCurrentPage] = useState(1);
+  //한 페이지에 보여질 페이지 개수
+  const itemPerPage=5; 
+
+  //검색입력용 상태변수
+  const [inputKeyword, setInputKeyword] = useState('');
+  //실제 검색에 필요한 키워드 상태변수
+  const [keyword, setKeyword] = useState('');
+
+  //검색어가 포함된 데이터만 필터링하기
+  const filterData = data.filter(item=> item.g_name.toLowerCase().includes(keyword.toLowerCase()))
+
+  //1. 상품 리스트 조회하기(출력)
+  const loadData =()=>{
+    axios
+      .get('http://localhost:9070/goods')
+      //요청 성공시
+      .then(res=>{
+        setData(res.data);
+        //App.js의 내비에 출력할 뱃지를 위해 데이터 갯수를 가져오는 함수
+        setGoodsCount(res.data.length);
+      })
+      //요청 실패시
+      .catch(err=>console.log(err))
+  }
+  //2. useEffect로 loadData한번만 불러오기
+  useEffect(()=>{
+    loadData();
+  },[])
+
+  //삭제 위한 함수
+  const deleteData=(g_code)=>{ //매개변수로 g_code값 받음
+    if(window.confirm('정말로 삭제하시겠습니까?')){
+      axios //서버에 delete 쿼리 전송
+      .delete(`http://localhost:9070/goods/${g_code}`)
+      //성공일때
+      .then(()=>{
+        alert('데이터가 성공적으로 삭제되었습니다.');
+        loadData(); //데이터 삭제가 이루어진 목록을 다시 갱신
+      })
+      //실패일때
+      .catch(err=>console.log(err))
+    }
+  }
+
+  //3. 페이지 번호 
+  //현재 게시물 갯수 28/5 = 5 ...3 => 총 6개 페이지 필요
+  //현재 페이지의 마지막 인덱스 번호 계산
+  const indexOfLast = currentPage * itemPerPage;
+
+  //현재 페이지의 첫 인덱스 번호를 계산 
+  const indexOfFirst = indexOfLast - itemPerPage;
+
+  //data배열 중 현재 페이지에 해당하는 부분만 잘라냄
+  // const currentItems = data.slice(indexOfFirst, indexOfLast);
+  //첫번째 인자의 데이터를 포함하여, 두번째 인자의 인덱스값 데이터 직전까지의 데이터를 잘라서 가져옴
+  const currentItems = filterData.slice(indexOfFirst, indexOfLast);
+
+  //전체페이지 수 totalpage = Math.ceil(), 무조건 올림
+  // const totalPage = Math.ceil(data.length/itemPerPage);
+  const totalPage = Math.ceil(filterData.length/itemPerPage);
+
+  //시작번호와 끝번호를 계산해야 함
+  // let startPage = Math.max(1, currentPage - 2)
+  let startPage = 1
+  let lastPage = Math.min(totalPage-startPage)
+
+  //페이지 번호 배열(1-5를 동적으로 변환되도록 변경해야, 또는 totalPage까지 제한 가능)
+  const pageNumbers = Array.from({length:lastPage - startPage +2}, (_, i)=> startPage+i);
+
+  //4. 검색기능
+  //검색버튼 클릭시 실행함수
+  const handleSearch=()=>{
+    setKeyword(inputKeyword);//검색어 저장
+    setCurrentPage(1); //검색시 항상 1페이지부터 
+    setInputKeyword(''); //입력창 초기화
+  }
+
+  //검색어 입력 후 'enter'키 눌러도 검색기능이 동작되도록 함
+  const handleKeyDown=(e)=>{
+    if(e.key==='Enter'){
+      handleSearch();
+    }
+  }
+  
+  return (
+    <>
+      <section>
+        <h2>1. Goods DB 입력(C), 출력(R), 수정(U), 삭제(D)</h2>
+        <p>MySQL DB에 있는 자료를 출력(select)하고, 자료입력(insert), 삭제(delete), 수정(update) 실습하기</p>
+        <br/>
+
+        <h3>기능 추가 사항</h3>
+        <ol>
+          <li>1. create메뉴 : 새로운 페이지로 이동하여 자료 입력할 수 있도록 함</li>
+          <li>2. update메뉴 : 수정 페이지로 이동하여 자료 수정할 수 있도록 함</li>
+          <li>3. delete메뉴 : 해당 id값에 일치하는 자료 삭제 요청(axios.delete)</li>
+          <li>4. 삭제 후 목록을 다시 불러옴(자동갱신)</li>
+          <li>5. 페이지네이션(Pagination)</li>
+          <li>6. 글등록, 삭제시 해당 상태값을 불러와 ConText표시하기</li>
+        </ol>
+        <div className="tableBox">
+          <table>
+            <thead>  
+              <tr>
+                <th>상품코드</th>
+                <th>상품명</th>
+                <th>상품가격</th>
+                <th>편집</th>
+              </tr>
+            </thead>
+            <tbody>
+              {/* {data.map((item)=>( */}
+              {currentItems.map(item => (
+                <tr key={item.g_code}>
+                  <td>{item.g_code}</td>
+                  <td>{item.g_name}</td>
+                  <td>{Number(item.g_cost).toLocaleString()}</td>
+                  <td>
+                    <button className="btn update_btn" onClick={()=>navigate(`/goods/${item.g_code}`)}>수정</button>&nbsp;
+                    <button className="btn del_btn" onClick={()=>deleteData(item.g_code)}>삭제</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style={{textAlign:'right'}} className="submitBox">
+            <button className="submit_btn btn"onClick={()=>navigate('/goodscreate')}>상품등록</button>
+          </div>
+          
+          {/* 페이지네이션 */}
+          <div className="paginationBox">
+            {/* 이전버튼 */}
+            {currentPage>1?<button onClick={()=>setCurrentPage(currentPage-1)}
+              className="prevButton"
+            >이전</button>:<button
+              className="prevButton deactiveButton"
+            >이전</button>}
+
+            {/* pageNumbers 배열 출력 */}
+            {pageNumbers.map(number=>(
+              <button key={number}
+                style={{
+                  backgroundColor: currentPage === number ?'#4caf50':'#f0f0f0',
+                  color:currentPage === number ? '#fff' : '#000'
+                }}
+                className="pagination"
+                onClick={()=> setCurrentPage(number)}
+              >
+                {number}
+              </button>
+            ))}
+
+            {/* 다음버튼 */}
+            {/* {currentPage<totalPage&&(<button onClick={()=>setCurrentPage(currentPage+1)} */}
+            {currentPage<totalPage?<button
+              onClick={()=>setCurrentPage(currentPage+1)}
+              className="nextButton"
+            >다음</button>:<button
+              className="nextButton deactiveButton"
+            >다음</button>}
+          </div>
+
+          {/* 검색기능 */}
+          <div className="search_box" style={{width:'320px', margin:'0 auto'}}>
+            <input 
+              type="search"
+              placeholder="상품명 검색"
+              value={inputKeyword}
+              onChange={(e)=> setInputKeyword(e.target.value)}
+              onKeyDown={handleKeyDown}
+              style={{
+                width:'250px',
+                padding:'8px',
+                margin:'10px auto',
+                border: '1px solid #ccc',
+                borderRadius:'4px'
+              }}
+            />
+            {/* 검색버튼 */}
+            <button
+              style={{
+                marginLeft:'10px',
+                padding:'8px 16px',
+                border:'1px solid #ccc',
+                borderRadius:'4px',
+                backgroundColor:'#4caf50',
+                color:'#fff',
+                cursor:'pointer'
+              }}
+              onClick={handleSearch}
+            >
+              검색
+            </button>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+export default Goods

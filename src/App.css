@@ -1,0 +1,410 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+*{margin:0; padding:0;}
+ol, ul, li{list-style:none;}
+body{
+  font-family: 'Noto Sans KR', sans-serif, Arial;
+  font-size:14px;
+  color:#333;
+}
+a{
+  color:#333;
+  text-decoration:none;
+  font-size:16px;
+}
+a:hover{text-decoration:underline;}
+button{border:none;}
+header{padding:10px 0 0 0;}
+header h1{font-size:22px; line-height:30px; text-indent:30px; padding-bottom:10px;}
+main{padding:14px;}
+main h2{color:#f00; line-height:60px;}
+nav{
+  background:#00f;
+  line-height:50px; padding-left:10px;
+}
+nav ul{
+  display:flex;
+  width:700px;
+  justify-content:space-around;
+}
+nav a{color:#fff;}
+
+/* backend에서 가져온 데이터 출력 서식 */
+table{
+  width:760px;
+  border-collapse:collapse;
+  border:1px solid #ccc;
+}
+table caption{display:none;}
+ol{padding-bottom:20px;}
+th{
+  background:#222;
+  color:#fff;
+  font-weight:normal;
+}
+th, td{
+  border:1px solid #ccc;
+  line-height:40px; text-align:center;
+}
+.data_list th:first-child{width:8%;}
+.data_list th:nth-child(2){width:23%;}
+.data_list th:nth-child(3){width:23%;}
+.data_list th:nth-child(4){width:23%;}
+.data_list th:nth-child(5){width:23%;}
+
+/* 버튼 그룹서식 */
+.btn_group{
+  width:760px;
+  padding:10px 0;
+  text-align:right;
+}
+
+/* 버튼 개별서식 */
+.btn{
+  border:none;
+  border-radius:6px;
+  background:#fff;
+  padding:4px 22px;
+  color:#fff;
+  cursor:pointer;
+}
+.write_btn{background:#b36703;}
+.update_btn{background:#5d9ed7;}
+.del_btn{background:#d45151;}
+.submit_btn{
+  background:#a7722d;
+  padding:8px 12px;
+  margin:10px 0;
+  font-size:16px;
+}
+.sub_post{
+  background:#ff4949 !important;
+}
+.sub_update{
+  background:rgb(10,144,255)
+}
+
+/* 푸터서식 */
+footer{background:#333;}
+footer address{
+  line-height:40px;
+  text-align:center;
+  font-style:normal;
+  color:#fff;
+}
+
+/* 로그인 서식 */
+.login_section{
+  .login_form_box{
+    width:400px;
+    border:1px solid #888;
+    text-align:center;
+    form{padding-bottom:10px;}
+    h2{color:#333;}
+    label{display:none;}
+    input[type=text],
+    input[type=password]{
+      width:72%;
+      height:50px;
+      line-height:60px;
+      font-size:14px;
+      padding:10px;
+      margin-bottom:12px;
+      border-radius:6px;
+      border:1px solid #333;
+      box-sizing:border-box;
+    }
+    input[type=submit]{
+      width:72%;
+      margin:0 !important;
+    }
+    .search_join{
+      width:72%;
+      padding:16px 0 10px 0;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-around;
+    }
+  }
+}
+
+/* Login2 서식 */
+.login2{
+  h2{font-size:28px;}
+  form{
+    width:70%;
+    padding:30px 0;
+    margin:40px auto;
+    text-align:center;
+    border:2px solid #b36703;
+    
+    h3{font-size:24px; font-weight:bold;}
+    label{display:none;}
+    p{
+      width:60%;
+      display:block;
+      margin:0 auto;
+      input{
+        width:100%;
+        font-size:16px;
+        padding:12px 16px;
+        margin-top:20px;
+        border-radius:4px;
+        border:1px solid #ababab;
+        box-sizing:border-box;
+      }
+      button[type=submit]{
+        width:100%;
+        margin:20px 0;
+      }
+      .searchAndJoin{
+        font-size:14px;
+        a{font-size:15px;}
+      }
+    }
+    .api_login{
+      font-size:20px; 
+      font-weight:normal;
+      margin-bottom:20px;
+    }
+
+    ul{
+      li{
+        width:60%;
+        margin:10px auto;
+        border-radius:10px;
+        padding:10px 40px;
+        box-sizing:border-box;
+        img{
+          display:block;
+          width:200px;
+          margin:0 auto;
+        }
+      }
+      .naver_login{background:#03C75A}
+      .kakao_login{background:#FEE500}
+      .google_login{border: 1px solid #ababab; background:#fff;}
+    }
+  }
+}
+
+.join2{
+  font-size:20px;
+
+  p{margin:10px 0;}
+  input{
+    box-sizing:border-box;
+    padding:6px 10px;
+    border-radius:4px;
+    border:1px solid #666;
+  }
+}
+
+/* 테이블목록 + 버튼 + 페이지네이션 + 검색폼 통합하는 박스 서식 */
+.tableBox{
+  width:80%;
+  margin:0 auto;
+}
+.tableBox > table{margin:0 auto;}
+.tableBox .submitBox{width:80%; margin:0 auto;}
+
+/* 페이지네이션 박스 서식 */
+.paginationBox{
+  text-align:center;
+  margin:20px 0;
+}
+
+/* 페이지네이션 서식 */
+.pagination{
+  margin-right:5px;
+  padding:5px 10px;
+  border:1px solid #ccc;
+  border-radius:4px;
+  text-align:center;
+  cursor:pointer;
+}
+
+/* '이전' 버튼서식 */
+.prevButton{
+  margin-right:5px;
+  background-color:#f0f0f0;
+  color:#000;
+  padding:2px 8px;
+  border:1px solid #ccc;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+/* '다음' 버튼서식 */
+.nextButton{
+  margin-left:5px;
+  background-color:#f0f0f0;
+  color:#000;
+  padding:2px 8px;
+  border:1px solid #ccc;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+/* 버튼 비활성화 서식 */
+.deactiveButton{
+  filter:opacity(60%);
+  cursor:default;
+}
+
+/* ----------------
+  Question.js 서식
+-------------------*/
+.qna_form{
+  width:100%;
+  background:linear-gradient(to bottom, #E8DE81, #338359);
+  font-size:18px;
+}
+.qna_form h3{ /* 제목서식 */
+  width:100%; font-size:36px; padding:30px 0;
+  text-align:center;
+}
+.qna{
+  width:60%;
+  margin:0 auto;
+  text-align:center;
+  color:#fff;
+
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:2%;
+}
+.qna p{
+  background:rgba(0,0,0,0.6);
+  border-radius:4px;
+}
+.qna_form input, .qna_form textarea{color:#fff;}
+.qna_form input::placeholder, .qna_form textarea::placeholder{
+  color:rgba(255, 255, 255,0.7); font-size:14px;
+}
+input:focus-visible, textarea:focus-visible{
+  outline:1px solid rgba(255,255,255,0.7);
+  padding:2px 0;
+  border-radius:4px;
+}
+
+
+/* left_form 서식 */
+.left_form{
+  flex:0 0 49%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.left_form p{
+  text-align:left;
+  padding:30px 10px;
+}
+.left_form p input{
+  margin-left:10px;
+  background-color:rgba(255,255,255,0);
+  border:none;
+}
+
+/* right_form 서식 */
+.right_form{
+  flex:0 0 49%;
+}
+.right_form p{
+  height:100%;
+  text-align:left;
+  box-sizing:border-box;
+  padding:10px 14px;
+}
+.right_form p textarea{
+  background-color:rgba(255,255,255,0);
+  border:none;
+  padding-top:10px;
+  resize:none; /*textarea 하단 모서리에 남는 요소 숨기기*/
+}
+
+/* button_box 서식 */
+.button_box{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  margin:30px 0;
+}
+
+.checkbox_wrap{padding:20px 10px;}
+.checkbox_wrap input{
+  width:16px; height:16px; vertical-align:middle;
+}
+.checkbox_wrap label{
+  box-sizing:border-box; margin:0 10px; vertical-align:middle;
+  font-size:16px;
+}
+
+.button_box button[type=submit]{
+  width:49%;
+  padding:20px 0;
+  border-radius:4px;
+  background-color:rgba(0,0,0, 0.8);
+  color:#fff;
+  font-size:18px;
+}
+
+/*----------------
+  QuestionList.js 서식
+------------------*/
+
+.questionTable{table-layout:fixed;}
+.questionTable thead th:nth-child(1){width:40px;}
+.questionTable thead th:nth-child(2){width:80px;}
+.questionTable thead th:nth-child(3){width:120px;}
+.questionTable thead th:nth-child(4){width:200px;}
+.questionTable thead th:nth-child(5){width:300px;}
+.questionTable thead th:nth-child(6){width:120px;}
+.newIcon{width:14px; transform:translate(4px, 2px);}
+.qlContent{
+  /* overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap; */
+  padding:0 14px;
+}
+
+/* 페이지네이션 서식 */
+.qlPaginationBox{
+  width:60%;
+  margin:20px auto;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.qlPagination{
+  font-size:14px;
+  padding:2px 8px 5px 8px;
+  border-radius:4px;
+  background-color:#cdcdcd;
+  cursor:pointer;
+}
+
+/* 검색폼 서식 */
+.qlSearchBox{
+  width:60%;
+  margin:20px auto;
+  text-align:center;
+}
+.qlSearchBox input{
+  width:300px;
+  padding:2px 0 8px 0;
+  font-size:13px;
+  vertical-align:middle;
+}
+.qlSearchBox button{
+  margin-left:16px;
+  padding:4px 10px 8px 10px;
+  border-radius:4px;
+  background-color:#4caf50;
+  color:#fff;
+  font-size:14px;
+  vertical-align:middle;
+  cursor:pointer;
+}
