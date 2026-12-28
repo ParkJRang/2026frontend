@@ -16,7 +16,7 @@ function GoodsUpdate() {
 
   //2. 사용자가 선택한 데이터를 backend에서 조회하여 가져오기
   useEffect(()=>{
-    axios.get(`http://localhost:9070/goods/${g_code}`)
+    axios.get(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods/${g_code}`)
     .then(res=>{
       console.log('서버 응답 값 : ', res.data);
       //배열
@@ -42,7 +42,7 @@ function GoodsUpdate() {
     e.preventDefault();//새로고침 막기
 
     //비동기 함수로 backend에 자료 넘겨서 답장 받기
-    axios.put(`http://localhost:9070/goods/${g_code}`, {
+    axios.put(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods/${g_code}`, {
       g_name:form.g_name, //상품명
       g_cost:form.g_cost  //상품가격
     })
