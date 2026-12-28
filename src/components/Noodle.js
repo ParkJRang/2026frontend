@@ -10,7 +10,7 @@ function Noodle() {
   //상품리스트 조회
   const loadData=()=>{
     axios
-    .get('http://localhost:9070/noodle')
+    .get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/noodle')
     .then(res=>{
       setData4(res.data);
     })
@@ -26,7 +26,7 @@ function Noodle() {
   const deleteData=(g_code)=>{ //매개변수로 g_code값 받음
     if(window.confirm('정말로 삭제하시겠습니까?')){
       axios //서버에 delete 쿼리 전송
-      .delete(`http://localhost:9070/goods/${g_code}`)
+      .delete(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods/${g_code}`)
       //성공일때
       .then(()=>{
         alert('데이터가 성공적으로 삭제되었습니다.');
