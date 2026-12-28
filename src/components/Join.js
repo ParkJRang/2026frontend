@@ -45,7 +45,7 @@ function Join() {
 
     //유효성검사 모두 통과시, backend 서버에 username, password 데이터 넘기기
     try{
-      await axios.post('http://localhost:9070/join', {
+      await axios.post('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/join', {
         username:form.username,
         password:form.password
       })
