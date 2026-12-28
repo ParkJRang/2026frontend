@@ -12,7 +12,7 @@ function Join2() {
     email:''
   })
   //context변수
-  const {setJoin2Count} = useContext(AlterContext)
+  const {setJoin2Count, triggerRefresh} = useContext(AlterContext)
   //회원가입 실패시 에러 변수
   const [error, setError] = useState(''); 
   //회원가입 성공시 출력할 변수
@@ -68,7 +68,7 @@ function Join2() {
   //useEffect를 통해 한번만 가져오기
   useEffect(()=>{
     loadData();
-  }, [])
+  }, [triggerRefresh])
 
   //'가입취소' 버튼 클릭시 모든 변수값 초기화
   const onSubmitReset=(e)=>{
