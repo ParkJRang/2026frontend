@@ -30,7 +30,7 @@ function BookStoreCreate() {
   const handleSubmit=(e)=>{
     e.preventDefault(); //새로고침 막기
     //비동기 함수로 backend에 자료 넘겨서 답장 받기
-    axios.post('http://localhost:9070/bookstore', form)
+    axios.post('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/bookstore', form)
     .then(()=>{//연결 성공시
       alert('상품 등록이 완료되었습니다.');
       navigate('/bookstore'); //상품목록 페이지로 이동하기
