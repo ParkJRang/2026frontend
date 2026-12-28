@@ -52,7 +52,7 @@ function BookStore() {
   const deleteData2=(code)=>{ //매개변수로 code값 받음
     if(window.confirm('정말로 삭제하시겠습니까?')){
       axios //서버에 delete 쿼리 전송
-      .delete(`http://https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/${code}`)
+      .delete(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/${code}`)
       //성공일때
       .then(()=>{
         alert('데이터가 성공적으로 삭제되었습니다.');
