@@ -23,7 +23,7 @@ function BookStoreUpdate() {
 
   //db에서 데이터를 비동기 방식으로 조회하여 가져오기
   useEffect(()=>{
-    axios.get(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/${code}`)
+    axios.get(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/bookstore/${code}`)
     .then(res=>{
       console.log('서버 응답 값 : ', res.data);
       //배열
@@ -49,7 +49,7 @@ function BookStoreUpdate() {
     e.preventDefault();
 
     //비동기 함수로 backend에 자료 넘겨서 답장 받기
-    axios.put(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/${code}`, {
+    axios.put(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/bookstore/update/${code}`, {
       name:form.name,
       area1:form.area1,
       area2:form.area2,
