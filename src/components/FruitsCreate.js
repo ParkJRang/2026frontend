@@ -30,7 +30,7 @@ function FruitsCreate() {
     e.preventDefault();
 
     //비동기 함수로 backend에 자료 넘겨서 답장 받기
-    axios.post('http://localhost:9070/fruits', form)
+    axios.post('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/fruits', form)
     //연결 성공시
     .then(()=>{
       alert('상품 등록이 완료되었습니다.');
