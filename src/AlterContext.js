@@ -23,7 +23,7 @@ export function AlterProvider({children}) {
   //비동기 방식으로 백엔드에 접근하여 각 데이터 개수를 가져옵니다.
   //goods
   useEffect(()=>{
-    axios.get('http://localhost:9070/goods')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods')
     .then(
       res=>setGoodsCount(res.data.length))
     .catch(
@@ -31,13 +31,13 @@ export function AlterProvider({children}) {
   },[])
   //bookstore
   useEffect(()=>{
-    axios.get('http://localhost:9070/bookstore')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/bookstore')
     .then(res=>setBookstoreCount(res.data.length))
     .catch(err=>console.log(err))
   },[])
   //fruits
   useEffect(()=>{
-    axios.get('http://localhost:9070/fruits')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/fruits')
     .then(
       res=>setFruitsCount(res.data.length))
     .catch(
@@ -45,19 +45,19 @@ export function AlterProvider({children}) {
   },[])
   //noodle
   useEffect(()=>{
-    axios.get('http://localhost:9070/noodle')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/noodle')
     .then(res=>setNoodleCount(res.data.length))
     .catch(err=>console.log(err))
   })
   //join2
   useEffect(()=>{
-    axios.get('http://localhost:9070/join2')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/join2')
     .then(res=>setJoin2Count(res.data.length))
     .catch(err=>console.log(err))
   },[])
   //Q&A
   useEffect(()=>{
-    axios.get('http://localhost:9070/api2/question')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/api2/question')
     .then(res=>setQuestionCount(res.data.length))
     .catch(err=>console.log(err))
   },[])
