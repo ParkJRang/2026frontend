@@ -27,7 +27,7 @@ function NoodleCreate() {
   const noodleSubmit=(e)=>{
     e.preventDefault();
     //backend에 자료 넘겨서 데이터 수령
-    axios.post('http://localhost:9070/noodle', form)
+    axios.post('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/noodle', form)
     .then(()=>{
       alert('상품 등록이 완료되었습니다.');
       navigate('/noodle');
