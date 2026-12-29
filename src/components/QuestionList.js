@@ -18,7 +18,7 @@ function QuestionList() {
 
   //문의하기 db에 등록된 글 조회하여 가져오기
   const loadData =()=>{
-    axios.get('http://localhost:9070/api2/question')
+    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/api2/question')
     .then(res=>{
       setData(res.data);
       setQuestionCount(res.data.length);
