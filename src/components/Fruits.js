@@ -13,7 +13,7 @@ function Fruits() {
   //1. 상품 리스트 조회하기(출력)
   const loadData=()=>{
     axios
-    .get('http://localhost:9070/fruits')
+    .get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/fruits')
     //요청 성공시
     .then(res=>{
       setData(res.data);
