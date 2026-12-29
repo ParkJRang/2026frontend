@@ -28,7 +28,7 @@ const handleSubmit= async e=>{
   e.preventDefault();
 
   try{ //로그인 성공시
-    const res = await axios.post('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/login2', form);
+    const res = await axios.post('http://localhost:9070/login2', form);
 
     //사용자 인증이 끝나면 '토큰' 발급함
     localStorage.setItem('token', res.data.token);

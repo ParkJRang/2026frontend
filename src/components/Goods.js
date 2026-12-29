@@ -27,7 +27,7 @@ function Goods(props) {
   //1. 상품 리스트 조회하기(출력)
   const loadData =()=>{
     axios
-      .get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods')
+      .get('http://localhost:9070/goods')
       //요청 성공시
       .then(res=>{
         setData(res.data);
@@ -46,7 +46,7 @@ function Goods(props) {
   const deleteData=(g_code)=>{ //매개변수로 g_code값 받음
     if(window.confirm('정말로 삭제하시겠습니까?')){
       axios //서버에 delete 쿼리 전송
-      .delete(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods/${g_code}`)
+      .delete(`http://localhost:9070/goods/${g_code}`)
       //성공일때
       .then(()=>{
         alert('데이터가 성공적으로 삭제되었습니다.');

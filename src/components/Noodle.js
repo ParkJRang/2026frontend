@@ -1,18 +1,21 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useContext} from 'react'
 import axios from 'axios'
 import {useNavigate} from 'react-router'
+import {AlterContext} from '../AlterContext'
 
 function Noodle() {
   //json데이터 담을 변수
   const [data4, setData4] = useState([]);
   const navigate = useNavigate();
+  const {setNoodleCount} = useContext(AlterContext)
 
   //상품리스트 조회
   const loadData=()=>{
     axios
-    .get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/noodle')
+    .get('http://localhost:9070/noodle')
     .then(res=>{
       setData4(res.data);
+      setNoodleCount(res.data.length)
     })
     //요청 실패시
     .catch(err=>console.log(err))
@@ -23,10 +26,10 @@ function Noodle() {
   },[])
 
   //삭제 위한 함수
-  const deleteData=(g_code)=>{ //매개변수로 g_code값 받음
+  const deleteData=(num)=>{ //매개변수로 g_code값 받음
     if(window.confirm('정말로 삭제하시겠습니까?')){
       axios //서버에 delete 쿼리 전송
-      .delete(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/goods/${g_code}`)
+      .delete(`http://localhost:9070/noodle/${num}`)
       //성공일때
       .then(()=>{
         alert('데이터가 성공적으로 삭제되었습니다.');
@@ -77,8 +80,8 @@ function Noodle() {
                 <td>{item.e_date}</td>
                 <td>{item.reg_date}</td>
                 <td>
-                  <button className="btn update_btn" onClick={()=>navigate('/noodleupdate')}>수정</button>&nbsp;
-                  <button className="btn del_btn" onClick={()=>deleteData(item.g_code)}>삭제</button>
+                  <button className="btn update_btn" onClick={()=>navigate('/noodle/:num')}>수정</button>&nbsp;
+                  <button className="btn del_btn" onClick={()=>deleteData(item.num)}>삭제</button>
                 </td>
               </tr>
             ))}

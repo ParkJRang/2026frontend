@@ -38,7 +38,7 @@ function Question() {
     }
 
     //체크박스 동의 여부 체크 후, backend서버에 비동기 방식으로 데이터 전송
-      axios.post(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/api/question`, formData)
+      axios.post(`http://localhost:9070/api/question`, formData)
       .then(()=>{//전송 성공시
         alert('문의사항이 접수되었습니다.');
         setFormData({//문의하기 성공시 입력값 초기화

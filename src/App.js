@@ -28,6 +28,7 @@ function AppContent() {
   const {goodsCount} = React.useContext(AlterContext)
   const {bookstoreCount} = React.useContext(AlterContext)
   const {fruitsCount} = React.useContext(AlterContext)
+  const {noodleCount} = React.useContext(AlterContext)
   const {join2Count} = React.useContext(AlterContext)
   const {questionCount} = React.useContext(AlterContext)
 
@@ -56,7 +57,7 @@ function AppContent() {
               <li><Link to='/goods'>Goods{goodsCount>0&&<span style={badgeStyle}>{goodsCount}</span>}</Link></li>
               <li><Link to='/bookstore'>BookStore{bookstoreCount>0&&<span style={badgeStyle}>{bookstoreCount}</span>}</Link></li>
               <li><Link to='/fruits'>Fruits{fruitsCount>0&&<span style={badgeStyle}>{fruitsCount}</span>}</Link></li>
-              <li><Link to='/noodle'>Noodle</Link></li>
+              <li><Link to='/noodle'>Noodle{noodleCount>0&&<span style={badgeStyle}>{noodleCount}</span>}</Link></li>
               <li><Link to='/login'>Login</Link></li>
               <li><Link to='/login2'>Login2{join2Count>0&&<span style={badgeStyle}>{join2Count}</span>}</Link></li>
               <li><Link to='/question'>Q&A{questionCount>0&&<span style={badgeStyle}>{questionCount}</span>}</Link></li>

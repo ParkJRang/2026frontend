@@ -39,7 +39,7 @@ function Join2() {
 
     //backend서버측에 post방식으로 데이터값 전달
     try{ //성공시 출력내용
-      await axios.post('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/join2', {
+      await axios.post('http://localhost:9070/join2', {
         username:form.username,
         password:form.password,
         email:form.email,
@@ -61,7 +61,7 @@ function Join2() {
 
   //Context용 회원가입 데이터 조회하기
   const loadData=()=>{
-    axios.get('https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/join2')
+    axios.get('http://localhost:9070/join2')
     .then(res=>setJoin2Count(res.data.length))
     .catch(err=>console.log(err))
   }

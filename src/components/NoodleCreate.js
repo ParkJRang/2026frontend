@@ -24,8 +24,15 @@ function NoodleCreate() {
   }
 
   //'상품등록'버튼 클릭시 호출되어 db로 저장된 입력 데이터 보낼 함수
-  const noodleSubmit=()=>{
-    
+  const noodleSubmit=(e)=>{
+    e.preventDefault();
+    //backend에 자료 넘겨서 데이터 수령
+    axios.post('http://localhost:9070/noodle', form)
+    .then(()=>{
+      alert('상품 등록이 완료되었습니다.');
+      navigate('/noodle');
+    })
+    .catch(err=>console.log(err))
   }
   return (
     <section>
@@ -86,6 +93,7 @@ function NoodleCreate() {
             required
           />
         </div>
+        <button type="submit" className="btn Submit_btn sub_post">신규 상품 등록</button>
       </form>
     </section>
   )

@@ -20,7 +20,7 @@ function FruitsUpdate() {
 
   //db에서 데이터 가져와서 비동기 방식으로 한번만 조회하기
   useEffect(()=>{
-    axios.get(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/fruits/${num}`)
+    axios.get(`http://localhost:9070/fruits/${num}`)
     //조회 성공시
     .then(res=>{
       console.log('서버 응답 값 : ', res.data);
@@ -48,7 +48,7 @@ function FruitsUpdate() {
     e.preventDefault();
 
     //비동기 함수로 backend에 자료 넘겨서 답장 받기
-    axios.put(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/fruits/${num}`, {
+    axios.put(`http://localhost:9070/fruits/${num}`, {
       name:form.name,
       price:form.price,
       color:form.color,
