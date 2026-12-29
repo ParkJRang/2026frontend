@@ -19,7 +19,7 @@ function NoodleUpdate() {
 
   //2. 사용자가 선택한 데이터를 backend에서 조회하여 가져오기
   useEffect(()=>{
-    axios.get(`http://localhost:9070/noodle/${num}`)
+    axios.get(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/noodle/${num}`)
     .then(res=>{
       console.log('서버 응답 값 : ', res.data);
       //배열
@@ -45,7 +45,7 @@ function NoodleUpdate() {
     e.preventDefault();
 
     //비동기 함수로 backend에 자료 넘겨서 답장 받기
-    axios.put(`http://localhost:9070/noodle/${num}`,{
+    axios.put(`https://port-0-backend-my6r0mwm355c65e3.sel3.cloudtype.app/noodle/${num}`,{
       num:form.num,
       company:form.company,
       kind:form.kind,
